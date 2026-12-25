@@ -7,16 +7,14 @@
  * it sets no cookies, and links the Cloudflare documentation it relies on;
  * and that the footer of every page links the policy in that page's language.
  *
- * Requires: hugo on PATH. Run: node --test tests/
+ * Requires: hugo on PATH (see tests/support/site.mjs). Run: node --test tests/
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, existsSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { readFileSync, readdirSync, existsSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { buildSite } from "./support/site.mjs";
 
-const REPO = resolve(import.meta.dirname, "..");
 const SOURCES = [
   "https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/",
   "https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/",
@@ -29,9 +27,7 @@ const PAGES = [
 let buildDir;
 
 before(() => {
-  buildDir = mkdtempSync(join(tmpdir(), "privacy-build-"));
-  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  buildDir = buildSite("privacy-build-");
 });
 
 after(() => rmSync(buildDir, { recursive: true, force: true }));
