@@ -1,4 +1,4 @@
-# Builds the site with Hugo and deploys it to GitHub Pages on pushes to main.
+# Builds the site with Hugo and deploys it to GitHub Pages on pushes to main or when run by hand.
 name: Deploy Hugo site to Pages
 
 on:
