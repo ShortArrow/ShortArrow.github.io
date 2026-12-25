@@ -5,7 +5,8 @@
  * Builds the site with Hugo into a temporary directory and asserts, for each
  * language, that the page is built, names Cloudflare Web Analytics, says that
  * it sets no cookies, and links the Cloudflare documentation it relies on;
- * and that the footer of every page links the policy in that page's language.
+ * and that every page with the theme's footer links the policy in that page's
+ * language.
  *
  * Requires: hugo on PATH (see tests/support/site.mjs). Run: node --test tests/
  */

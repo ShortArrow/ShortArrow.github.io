@@ -5,7 +5,8 @@
  * opens each portfolio page in headless Chrome at several viewport widths and
  * asserts, for every card:
  *   - every link box lies inside the card's border box;
- *   - each "/" separator between links sits on the same line as, and within 1em of, a link;
+ *   - each text node that is just "/" in a paragraph with links sits on the same
+ *     line as, and within 1em of, a link of the card;
  *   - a link wraps mid-URL only when the URL alone is wider than the line.
  *
  * Screenshots of every page and width are written to PORTFOLIO_SHOTS_DIR
@@ -26,7 +27,7 @@ const PAGES = [
   { lang: "en", path: "/en/portfolio/" },
 ];
 const WIDTHS = [1280, 1040, 601, 600, 375];
-/** Cards cropped into a separate screenshot: the ones in the reported screenshot. */
+/** Names of the cards cropped into a separate screenshot; PORTFOLIO_FOCUS (comma-separated) overrides them. */
 const FOCUS_CARDS = process.env.PORTFOLIO_FOCUS?.split(",") ?? ["mblint", "neovim-reverse-lookup"];
 
 let site, cdp;
