@@ -7,7 +7,7 @@
  *   - every link box lies inside the card's border box;
  *   - each "/" separator between links sits on the same line as, and within 1em of, a link;
  *   - a link wraps mid-URL only when the URL alone is wider than the line;
- *   - the card's title does not run under its platform badge.
+ *   - the platform badge lies inside the card, and the title does not run under it.
  *
  * Screenshots of every page and width are written to PORTFOLIO_SHOTS_DIR
  * (default: test-results/portfolio).
@@ -26,7 +26,7 @@ const PAGES = [
   { lang: "ja", path: "/portfolio/" },
   { lang: "en", path: "/en/portfolio/" },
 ];
-const WIDTHS = [1280, 1040, 601, 600, 375];
+const WIDTHS = [1280, 1040, 601, 600, 375, 320];
 /** Cards cropped into a separate screenshot: the ones in the reported screenshot. */
 const FOCUS_CARDS = process.env.PORTFOLIO_FOCUS?.split(",") ?? ["mblint", "neovim-reverse-lookup"];
 
@@ -95,6 +95,7 @@ function inspectCards() {
       }
     }
     const badge = badgeRect(card);
+    if (badge && !inside(badge, box)) problems.push("platform badge sticks out of the card");
     const heading = card.querySelector(".portfolio-item-content > :first-child");
     // Only the title text: the theme appends a heading anchor that stays hidden until hover.
     const titleText = heading?.firstChild;
