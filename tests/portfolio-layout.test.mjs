@@ -6,7 +6,8 @@
  * asserts, for every card:
  *   - every link box lies inside the card's border box;
  *   - each "/" separator between links sits on the same line as, and within 1em of, a link;
- *   - a link wraps mid-URL only when the URL alone is wider than the line.
+ *   - a link wraps mid-URL only when the URL alone is wider than the line;
+ *   - the card's title does not run under its platform badge.
  *
  * Screenshots of every page and width are written to PORTFOLIO_SHOTS_DIR
  * (default: test-results/portfolio).
@@ -37,6 +38,18 @@ function inspectCards() {
   const inside = (r, box) => r.left >= box.left - tol && r.right <= box.right + tol && r.top >= box.top - tol && r.bottom <= box.bottom + tol;
   /** True when the vertical centre of `glyph` falls within the box `r` (a line fragment or an inline-block). */
   const sameLine = (r, glyph) => r.top <= (glyph.top + glyph.bottom) / 2 && (glyph.top + glyph.bottom) / 2 <= r.bottom;
+  /** The border box of the card's platform badge (its ::before), or null when it has none. */
+  const badgeRect = (card) => {
+    const cs = getComputedStyle(card, "::before");
+    if (cs.content === "none") return null;
+    const px = (p) => parseFloat(cs[p]);
+    const width = px("width") + px("paddingLeft") + px("paddingRight") + px("borderLeftWidth") + px("borderRightWidth");
+    const height = px("height") + px("paddingTop") + px("paddingBottom") + px("borderTopWidth") + px("borderBottomWidth");
+    const outer = card.getBoundingClientRect();
+    const right = outer.right - card.clientLeft - px("right");
+    const top = outer.top + card.clientTop + px("top");
+    return { left: right - width, right, top, bottom: top + height };
+  };
   return [...document.querySelectorAll(".portfolio-item")].map((card) => {
     const title = card.querySelector("h1,h2,h3,h4")?.firstChild?.textContent.trim() ?? "?";
     const box = card.getBoundingClientRect();
@@ -80,6 +93,17 @@ function inspectCards() {
         if (!near) problems.push(`"/" is not next to a link (x=${Math.round(s.left)})`);
         if (!inside(s, box)) problems.push(`"/" outside card`);
       }
+    }
+    const badge = badgeRect(card);
+    const heading = card.querySelector(".portfolio-item-content > :first-child");
+    // Only the title text: the theme appends a heading anchor that stays hidden until hover.
+    const titleText = heading?.firstChild;
+    if (badge && titleText?.nodeType === Node.TEXT_NODE) {
+      const range = document.createRange();
+      range.selectNodeContents(titleText);
+      // A line's box reaches a few pixels above its glyphs, so a line counts as beside the badge only when its centre is.
+      const overlaps = (r) => r.left < badge.right && badge.left < r.right && sameLine(badge, r);
+      if ([...range.getClientRects()].some((r) => r.width > 0 && overlaps(r))) problems.push("title runs under the platform badge");
     }
     return { title, problems, separators };
   });
