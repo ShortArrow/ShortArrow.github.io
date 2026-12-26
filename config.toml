@@ -4,14 +4,6 @@ DefaultContentLanguage = "ja"
 defaultContetLanguageInSubdir = true
 hasCJKLanguage = true
 
-# Add it only if you keep the theme in the `themes` directory.
-# Remove it if you use the theme as a remote Hugo Module. 
-# theme =  ["github.com/Mitrichius/hugo-theme-anubis"]
-# theme =  ["github.com/panr/hugo-theme-hello-friend"]
-# theme =  ["github.com/526avijitgupta/gokarna"]
-theme =  ["github.com/luizdepra/hugo-coder"]
-# theme =  ["hugo-coder"]
-# theme =  ["github.com/rhazdon/hugo-theme-hello-friend-ng"]
 [pagenation]
 pagerSize = 3
 
@@ -92,35 +84,17 @@ site = ""
 contentDir = 'content/en'
 languageName = "English"
 title = "ShortArrow"
-homeSubtitle = "Official Home Page"
-subtitle = "A simple how to"
 owner = "ShortArrow"
 keywords = "neovim, nvim, cheetsheet"
 # copyright = "(c)  ShortArrow"
-menuMore = "Show more"
-readMore = "Read more"
-readOtherPosts = "Read other posts"
-newerPosts = "Newer posts"
-olderPosts = "Older posts"
-missingContentMessage = "Page not found..."
-missingBackButtonLabel = "Back to home page"
 
 [languages.ja]
 contentDir = 'content/ja'
 languageName = "Japanese"
 title = "ShortArrow"
-homeSubtitle = "Official Home Page"
-subtitle = "A simple how to"
 owner = "ShortArrow"
 keywords = "neovim, nvim, cheetsheet"
 # copyright = "(c)  ShortArrow"
-menuMore = "Show more"
-readMore = "Read more"
-readOtherPosts = "Read other posts"
-newerPosts = "Newer posts"
-olderPosts = "Older posts"
-missingContentMessage = "Page not found..."
-missingBackButtonLabel = "Back to home page"
 
 [languages.en.params.logo]
 logoText = "ShortArrow"

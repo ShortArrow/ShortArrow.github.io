@@ -5,7 +5,8 @@
  * opens each portfolio page in headless Chrome at several viewport widths and
  * asserts, for every card:
  *   - every link box lies inside the card's border box;
- *   - each "/" separator between links sits on the same line as, and within 1em of, a link;
+ *   - each text node that is just "/" in a paragraph with links sits on the same
+ *     line as, and within 1em of, a link of the card;
  *   - a link wraps mid-URL only when the URL alone is wider than the line.
  *
  * Screenshots of every page and width are written to PORTFOLIO_SHOTS_DIR
@@ -26,7 +27,7 @@ const PAGES = [
   { lang: "en", path: "/en/portfolio/" },
 ];
 const WIDTHS = [1280, 1040, 601, 600, 375];
-/** Cards cropped into a separate screenshot: the ones in the reported screenshot. */
+/** Names of the cards cropped into a separate screenshot; PORTFOLIO_FOCUS (comma-separated) overrides them. */
 const FOCUS_CARDS = process.env.PORTFOLIO_FOCUS?.split(",") ?? ["mblint", "neovim-reverse-lookup"];
 
 let site, cdp;
@@ -68,18 +69,16 @@ function inspectCards() {
     for (let n; (n = walker.nextNode()); ) {
       if (n.parentElement.closest("a") || n.data.trim() !== "/") continue;
       if (!n.parentElement.closest("p")?.querySelector("a")) continue;
-      {
-        separators++;
-        const i = n.data.indexOf("/");
-        const range = document.createRange();
-        range.setStart(n, i);
-        range.setEnd(n, i + 1);
-        const s = range.getBoundingClientRect();
-        const em = parseFloat(getComputedStyle(n.parentElement).fontSize);
-        const near = links.some((a) => [...a.getClientRects()].some((r) => sameLine(r, s) && Math.min(Math.abs(s.left - r.right), Math.abs(r.left - s.right)) <= em));
-        if (!near) problems.push(`"/" is not next to a link (x=${Math.round(s.left)})`);
-        if (!inside(s, box)) problems.push(`"/" outside card`);
-      }
+      separators++;
+      const i = n.data.indexOf("/");
+      const range = document.createRange();
+      range.setStart(n, i);
+      range.setEnd(n, i + 1);
+      const s = range.getBoundingClientRect();
+      const em = parseFloat(getComputedStyle(n.parentElement).fontSize);
+      const near = links.some((a) => [...a.getClientRects()].some((r) => sameLine(r, s) && Math.min(Math.abs(s.left - r.right), Math.abs(r.left - s.right)) <= em));
+      if (!near) problems.push(`"/" is not next to a link (x=${Math.round(s.left)})`);
+      if (!inside(s, box)) problems.push(`"/" outside card`);
     }
     return { title, problems, separators };
   });
