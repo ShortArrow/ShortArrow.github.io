@@ -29,7 +29,7 @@ const SHOT_HEIGHT = 160;
 
 let site;
 
-/** Runs in the page, scrolled to the bottom. Returns the toggle box and the footer text lines it covers. */
+/** Runs in the page, scrolled to the bottom. Returns the toggle box, whether it is displayed, and the footer text lines it covers. */
 function measureFooter() {
   const button = document.querySelector("#dark-mode-toggle")?.getBoundingClientRect();
   const footer = document.querySelector("footer.footer");
@@ -39,7 +39,7 @@ function measureFooter() {
   const lines = [...range.getClientRects()].filter((r) => r.width > 0 && r.height > 0);
   const overlaps = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
   const covered = lines.filter((r) => overlaps(r, button)).map((r) => `text at x=${Math.round(r.left)}..${Math.round(r.right)}, y=${Math.round(r.top)}..${Math.round(r.bottom)}`);
-  return { found: true, lines: lines.length, button: `x=${Math.round(button.left)}..${Math.round(button.right)}, y=${Math.round(button.top)}..${Math.round(button.bottom)}`, covered };
+  return { found: true, shown: button.width > 0 && button.height > 0, lines: lines.length, button: `x=${Math.round(button.left)}..${Math.round(button.right)}, y=${Math.round(button.top)}..${Math.round(button.bottom)}`, covered };
 }
 
 before(async () => {
@@ -65,6 +65,7 @@ for (const { lang, path, name } of PAGES) {
       writeFileSync(join(SHOTS_DIR, `${lang}-${name}-${width}.png`), Buffer.from(shot.data, "base64"));
 
       assert.ok(m.found, "toggle or footer not found");
+      assert.ok(m.shown, "toggle is not displayed");
       assert.ok(m.lines > 0, "footer has no text");
       assert.deepEqual(m.covered, [], `toggle at ${m.button} covers footer text`);
     });
