@@ -2,22 +2,23 @@
 
 Each row is one visitor action in one state, as Given / When / Then.
 "Differs" says where the result is not what a visitor would expect; rows with a difference come first.
-Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with `baseURL = '/'` from `config.toml`) and shortarrow.github.io (GitHub Pages, built by `.github/workflows/hugo.yml` with the Pages URL as base).
+Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the `baseURL` in `config.toml`) and shortarrow.github.io (GitHub Pages, built by `.github/workflows/hugo.yml` with the Pages URL as base).
 
 ## Rows where the result differs from what a visitor expects
 
 | Given | When | Then | Differs |
 |---|---|---|---|
-| www.shortarrow.jp | the visitor opens a URL that does not exist | the response is 404 with an empty body | the browser shows its own blank error page; there is no way back to the site |
-| shortarrow.github.io | the visitor opens a URL that does not exist | the 404 page shows only the navigation and the footer | the "404" heading and the "Go Home" link in `layouts/404.html` never render: the layout defines `main`, a block the theme's base layout does not call |
-| www.shortarrow.jp | a search engine reads `/sitemap.xml` | every `<loc>` is a path such as `/about/` | a sitemap needs absolute URLs; relative ones are rejected |
-| www.shortarrow.jp | a feed reader subscribes to `/index.xml` or `/en/index.xml` | each item's link is a path such as `/about/` | readers that do not resolve against the feed URL open nothing |
-| www.shortarrow.jp | the visitor shares a page | `og:url` is a path such as `/about/` | the share card may not link back to the page |
 | any page | the visitor shares the home page | `twitter:description` reads "ShortArrow 見出しへのリンク Who am I 見出しへのリンク ShortArrow" | the theme's hidden heading-link text leaks into the summary |
-| a feed reader | it lists the items of `/index.xml` | the About and Portfolio items have an empty title | those pages carry their title as a Markdown heading, not in front matter |
-| About or Portfolio | a screen reader lists headings | there are two h1, the first empty | the theme's title h1 has no text |
-| Privacy | the page loads | the title appears twice, once as the theme title and once as the content's own h1 | |
 | a Japanese 404 page | the visitor reads it | the link says "Go Home" | English text on a Japanese page |
+
+## Missing pages, feeds and headings
+
+| Given | When | Then | Differs |
+|---|---|---|---|
+| either host | the visitor opens a URL that does not exist | the response is 404 and shows the "404" heading and a "Go Home" link | none on English pages; see above for Japanese |
+| www.shortarrow.jp | a search engine reads `/sitemap.xml`, a feed reader reads `/index.xml`, or a page is shared | `<loc>`, item links and `og:url` are absolute `https://www.shortarrow.jp/…` URLs | none |
+| a feed reader | it lists the items of `/index.xml` | every item has a title | none |
+| any page | a screen reader lists headings | there is exactly one h1, and it has text | none |
 
 ## Links and language
 
