@@ -1,4 +1,4 @@
-baseURL = '/'
+baseURL = 'https://www.shortarrow.jp/'
 languageCode = 'ja'
 DefaultContentLanguage = "ja"
 defaultContetLanguageInSubdir = true

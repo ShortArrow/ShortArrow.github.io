@@ -2,8 +2,6 @@
 title: Privacy Policy
 ---
 
-# Privacy Policy
-
 This site (www.shortarrow.jp) uses Cloudflare Web Analytics to learn which pages are read and how often.
 
 ## How it measures
