@@ -18,6 +18,7 @@ defaults:
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     env:
       HUGO_VERSION: 0.147.0
     steps:
@@ -38,7 +39,11 @@ jobs:
           npm ci
           mkdir -p ./static/webfonts
           cp ./node_modules/@fortawesome/fontawesome-free/webfonts/* ./static/webfonts
+      - name: Build the site
+        timeout-minutes: 5
+        run: hugo --quiet --destination ${{ runner.temp }}/build
       - name: Run tests
+        timeout-minutes: 10
         env:
           CHROME_PATH: /usr/bin/google-chrome
-        run: npm test
+        run: npm test -- --test-timeout=120000 --test-reporter=spec
