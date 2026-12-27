@@ -37,7 +37,9 @@ for (const [name, base] of HOSTS) {
     assert.equal(res.status, 404);
     const html = await res.text();
     assert.match(html, /<h1[^>]*>\s*404\s*<\/h1>/, "no 404 heading");
-    assert.match(html, />Go Home<\/a>/, "no Go Home link");
+    const link = html.match(/<a href=["']?([^"' >]+)["']?>Go Home<\/a>/);
+    assert.ok(link, "no Go Home link");
+    assert.ok(["/", `${base}/`].includes(link[1]), `Go Home points at ${link[1]}`);
   });
 }
 

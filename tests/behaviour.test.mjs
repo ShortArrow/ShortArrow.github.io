@@ -42,7 +42,7 @@ function fileFor(href) {
 test("the home page twitter:description carries the hidden heading-link text", () => {
   const m = read("index.html").match(/<meta name=["']?twitter:description["']? content="([^"]*)"/);
   assert.ok(m, "no twitter:description");
-  assert.match(m[1], /見出しへのリンク/);
+  assert.equal(m[1], "ShortArrow 見出しへのリンク Who am I 見出しへのリンク ShortArrow");
 });
 
 test("both 404 pages show a 404 heading and a Go Home link to the top", () => {
@@ -69,7 +69,7 @@ test("each language link opens the same page in the other language", () => {
     const html = read(file);
     const lang = html.match(/<html lang=["']?([a-z]+)/)[1];
     const link = html.match(/<a href=["']?([^"' >]+)["']?>(English|Japanese)<\/a>/);
-    if (!link) continue;
+    assert.ok(link, `${file}: no language link`);
     const target = fileFor(link[1]);
     assert.ok(existsSync(join(buildDir, target)), `${file}: ${link[2]} points at ${link[1]}, which is not built`);
     const otherLang = read(target).match(/<html lang=["']?([a-z]+)/)[1];
