@@ -4,6 +4,8 @@ Each row is one visitor action in one state, as Given / When / Then.
 "Differs" says where the result is not what a visitor would expect; rows with a difference come first.
 "Check" names the tests that fail when the row stops being true: tests in `tests/*.test.mjs` run on the built site (`npm test`), and tests in `tests/live/site.live.mjs` request the two live hosts.
 A row that no test holds says `none:` and why; `tests/behaviour-table.test.mjs` fails when a row names neither, or names a test that does not exist.
+That test matches a row to a test by the start of the test's title only: it does not notice when a test keeps its title but stops asserting the row's Then.
+`node tools/break-checks.mjs` covers that gap: it changes the sources once per test, in the way the row's Then would stop being true, and fails if the test still passes; run it after changing a test or a row.
 Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the `baseURL` in `config.toml`) and shortarrow.github.io (GitHub Pages, built by `.github/workflows/hugo.yml` with the Pages URL as base).
 
 ## Rows where the result differs from what a visitor expects
