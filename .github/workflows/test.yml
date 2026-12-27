@@ -1,0 +1,56 @@
+# Builds the site and runs the tests that hold docs/behaviour.md, on every
+# pull request and on main, so a row that stops being true turns a check red.
+name: Test
+
+on:
+  pull_request:
+  push:
+    branches: ["main"]
+
+# The job only reads the repository; it publishes nothing.
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      HUGO_VERSION: 0.147.0
+    steps:
+      - name: Install Hugo CLI
+        run: |
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          && sudo dpkg -i ${{ runner.temp }}/hugo.deb
+      - name: Checkout
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Add fonts
+        run: |
+          npm ci
+          mkdir -p ./static/webfonts
+          cp ./node_modules/@fortawesome/fontawesome-free/webfonts/* ./static/webfonts
+      - name: Build the site
+        timeout-minutes: 5
+        run: hugo --quiet --destination ${{ runner.temp }}/build
+      - name: Run tests
+        timeout-minutes: 10
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: npm test -- --test-timeout=120000 --test-reporter=spec
+      - name: Keep the layout screenshots
+        if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: layout-screenshots
+          path: test-results/
+          retention-days: 7
