@@ -5,7 +5,7 @@ defaultContetLanguageInSubdir = true
 hasCJKLanguage = true
 
 theme =  ["github.com/luizdepra/hugo-coder"]
-[pagenation]
+[pagination]
 pagerSize = 3
 
 [params]
