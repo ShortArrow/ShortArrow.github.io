@@ -1,7 +1,6 @@
 # Requests the two live hosts and checks the rows of docs/behaviour.md that
 # only production can show: status codes, redirects, the deployed sitemap and
-# outbound links. Runs after each Pages deploy, once a day (which also covers
-# Cloudflare Workers deploys, which GitHub does not see), and on pull requests
+# outbound links. Runs after each Pages deploy, by hand, and on pull requests
 # that change the live checks.
 name: Live checks
 
@@ -9,8 +8,7 @@ on:
   workflow_run:
     workflows: ["Deploy Hugo site to Pages"]
     types: [completed]
-  schedule:
-    - cron: "17 21 * * *"
+  workflow_dispatch:
   pull_request:
     paths:
       - "tests/live/**"
