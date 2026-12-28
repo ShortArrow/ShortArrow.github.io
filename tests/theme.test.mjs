@@ -81,3 +81,20 @@ test("links reach 7:1 against the background in the light and dark schemes", () 
     assert.ok(ratio >= 7, `${scheme}: link ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
   }
 });
+
+test("list page links name the page they open, in the page's language", () => {
+  const labels = {
+    ja: ["最初のページ", "前のページ", "次のページ", "最後のページ"],
+    en: ["First page", "Previous page", "Next page", "Last page"],
+  };
+  const page2 = { ja: "posts/page/2/index.html", en: "en/posts/page/2/index.html" };
+  for (const lang of ["ja", "en"]) {
+    const html = readFileSync(join(pagedDir, page2[lang]), "utf8");
+    const list = html.match(/<ul class="?pagination"?[^>]*>[\s\S]*?<\/ul>/)?.[0];
+    assert.ok(list, `${page2[lang]} has no pagination list`);
+    for (const label of labels[lang]) {
+      assert.match(list, new RegExp(`<a [^>]*aria-label="?${label}"?`), `${page2[lang]}: no link labelled "${label}"`);
+    }
+    assert.doesNotMatch(list, /class="?hidden"?/, `${page2[lang]}: an item carries class "hidden", which no stylesheet hides`);
+  }
+});
