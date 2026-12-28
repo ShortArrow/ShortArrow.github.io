@@ -1,0 +1,36 @@
+# Requests the two live hosts and checks the rows of docs/behaviour.md that
+# only production can show: status codes, redirects, the deployed sitemap and
+# outbound links. Runs after each Pages deploy, by hand, and on pull requests
+# that change the live checks.
+name: Live checks
+
+on:
+  workflow_run:
+    workflows: ["Deploy Hugo site to Pages"]
+    types: [completed]
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "tests/live/**"
+      - ".github/workflows/live.yml"
+
+# The job only reads the repository and sends GET requests to public sites.
+permissions:
+  contents: read
+
+jobs:
+  live:
+    # After a failed deploy the old site is still live; checking it again says nothing new.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - name: Check the live hosts
+        run: node --test tests/live/site.live.mjs
