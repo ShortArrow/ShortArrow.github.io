@@ -4,3 +4,25 @@
 footer.footer {
   padding-bottom: 5rem;
 }
+
+/* The colour-scheme button's icon on hover keeps 7:1 against the button's own
+   fill (#e0e0e0 light, #424242 dark), which the site link colour does not.
+   Below 769px the theme keeps the icon's resting colour on hover; so does this. */
+@media (min-width: 769px) {
+  .float-container a:hover,
+  .float-container a:focus {
+    color: #0b3d91;
+  }
+
+  body.colorscheme-dark .float-container a:hover,
+  body.colorscheme-dark .float-container a:focus {
+    color: #bbdefb;
+  }
+}
+
+@media (min-width: 769px) and (prefers-color-scheme: dark) {
+  body.colorscheme-auto .float-container a:hover,
+  body.colorscheme-auto .float-container a:focus {
+    color: #bbdefb;
+  }
+}

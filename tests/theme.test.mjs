@@ -128,3 +128,23 @@ test("the portfolio platform badge reaches 7:1 in the light and dark schemes", (
     assert.ok(ratio >= 7, `${scheme}: badge ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
   }
 });
+
+test("the colour-scheme button's icon on hover reaches 7:1 in the light and dark schemes", () => {
+  const theme = allCss(siteDir);
+  const css = readFileSync(join(siteDir, "css", "site.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+  const hoverIn = (prefix) => {
+    const m = css.match(new RegExp(`${prefix.replace(/\./g, "\\.")}\\.float-container a:hover, ?${prefix.replace(/\./g, "\\.")}\\.float-container a:focus ?\\{[^}]*color: ?(#[0-9a-fA-F]{6})`));
+    assert.ok(m, `css/site.css sets no hover colour for "${prefix}.float-container a"`);
+    return m[1];
+  };
+  assert.match(css, /@media ?\(min-width: ?769px\) and \(prefers-color-scheme: ?dark\) ?\{ ?body\.colorscheme-auto \.float-container a:hover/, "the auto scheme has no dark hover colour");
+  const pairs = [
+    ["light", hoverIn(""), ruleColour(theme, ".float-container a", "background-color")],
+    ["dark", hoverIn("body.colorscheme-dark "), ruleColour(theme, "body.colorscheme-dark .float-container a", "background-color")],
+    ["auto, dark", hoverIn("body.colorscheme-auto "), ruleColour(theme, "body.colorscheme-dark .float-container a", "background-color")],
+  ];
+  for (const [scheme, fg, bg] of pairs) {
+    const ratio = contrast(fg, bg);
+    assert.ok(ratio >= 7, `${scheme}: hover icon ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
+  }
+});
