@@ -73,7 +73,8 @@ export async function startSite() {
   };
   await cdp.send("Page.enable");
 
-  async function open(path, width) {
+  /** Opens `path` at `width`. A page wider than the window widens it on a mobile viewport; allowWiderPage accepts that. */
+  async function open(path, width, { allowWiderPage = false } = {}) {
     await cdp.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
     const loaded = cdp.once("Page.loadEventFired");
@@ -81,7 +82,7 @@ export async function startSite() {
     await loaded;
     await cdp.send("Runtime.evaluate", { expression: "document.fonts.ready", awaitPromise: true });
     const inner = await cdp.send("Runtime.evaluate", { expression: "innerWidth", returnByValue: true });
-    assert.equal(inner.result.value, width, "viewport width was not applied");
+    if (!allowWiderPage) assert.equal(inner.result.value, width, "viewport width was not applied");
   }
 
   async function close() {
@@ -92,5 +93,5 @@ export async function startSite() {
     for (const d of [buildDir, profileDir]) try { rmSync(d, { recursive: true, force: true }); } catch {}
   }
 
-  return { baseUrl, cdp, open, close };
+  return { baseUrl, buildDir, cdp, open, close };
 }

@@ -29,7 +29,6 @@
   border: 1px solid rgba(103, 183, 255, 0.35);
   border-radius: 999px;
   background: rgba(103, 183, 255, 0.12);
-  color: #67b7ff;
   font-size: 1rem;
   line-height: 1.2;
 }
@@ -120,5 +119,20 @@
 
   .portfolio-item-content > :not(:first-child) {
     grid-column: 1 / -1;
+  }
+}
+
+/* Badge text keeps 7:1 against the badge fill in both colour schemes. */
+.portfolio-item[data-platform]::before {
+  color: #0d47a1;
+}
+
+body.colorscheme-dark .portfolio-item[data-platform]::before {
+  color: #90caf9;
+}
+
+@media (prefers-color-scheme: dark) {
+  body.colorscheme-auto .portfolio-item[data-platform]::before {
+    color: #90caf9;
   }
 }
