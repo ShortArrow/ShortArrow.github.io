@@ -34,3 +34,10 @@ footer.footer {
 .float-container a:focus {
   opacity: 1;
 }
+
+/* A long URL or code span has no break point and would widen the page past a
+   phone screen; let it break anywhere when the line has no room for it. */
+.content a,
+.content code {
+  overflow-wrap: anywhere;
+}
