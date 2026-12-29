@@ -98,3 +98,33 @@ test("list page links name the page they open, in the page's language", () => {
     assert.doesNotMatch(list, /class="?hidden"?/, `${page2[lang]}: an item carries class "hidden", which no stylesheet hides`);
   }
 });
+
+/** Composites an rgba() colour over an opaque hex colour, giving hex. */
+function over(rgba, hex) {
+  const [r, g, b, a] = rgba.match(/[\d.]+/g).map(Number);
+  const base = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return "#" + [r, g, b].map((v, i) => Math.round(a * v + (1 - a) * base[i]).toString(16).padStart(2, "0")).join("");
+}
+
+test("the portfolio platform badge reaches 7:1 in the light and dark schemes", () => {
+  const theme = allCss(siteDir);
+  const css = readFileSync(join(siteDir, "css", "portfolio.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const badge = ".portfolio-item[data-platform]::before";
+  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, sel, body]) => [sel.trim(), body]);
+  const colourIn = (selector) => {
+    const rule = rules.find(([sel, body]) => sel === selector && /(^|;|\s)color:/.test(body));
+    assert.ok(rule, `no color on "${selector}" in css/portfolio.css`);
+    return rule[1].match(/(?:^|;|\s)color:\s*(#[0-9a-fA-F]{6})/)[1];
+  };
+  const fill = rules.find(([sel]) => sel === badge)[1].match(/background:\s*(rgba\([^)]*\))/)[1];
+  assert.match(css, /@media\s*\(prefers-color-scheme:\s*dark\)\s*\{\s*body\.colorscheme-auto \.portfolio-item\[data-platform\]::before\s*\{[^}]*color:/, "the auto scheme has no dark badge colour");
+  const pairs = [
+    ["light", colourIn(badge), over(fill, ruleColour(theme, "body", "background-color"))],
+    ["dark", colourIn(`body.colorscheme-dark ${badge}`), over(fill, ruleColour(theme, "body.colorscheme-dark", "background-color"))],
+    ["auto, dark", colourIn(`body.colorscheme-auto ${badge}`), over(fill, ruleColour(theme, "body.colorscheme-dark", "background-color"))],
+  ];
+  for (const [scheme, fg, bg] of pairs) {
+    const ratio = contrast(fg, bg);
+    assert.ok(ratio >= 7, `${scheme}: badge ${fg} on ${bg} is ${ratio.toFixed(2)}:1`);
+  }
+});
