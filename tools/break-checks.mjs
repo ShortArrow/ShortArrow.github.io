@@ -54,6 +54,7 @@ const BREAKS = [
   ["tests/privacy-page.test.mjs", "every page links the privacy policy", "the footer always links the English policy", replace("layouts/_partials/footer.html", '"privacy/" | relLangURL', '"en/privacy/" | relURL')],
   ["tests/footer-layout.test.mjs", "colour scheme toggle does not cover", "the footer loses the room kept for the toggle", replace("static/css/site.css", "padding-bottom: 5rem;", "")],
   ["tests/portfolio-layout.test.mjs", "portfolio cards keep links inside", "the card title loses the room under the badge", replace("static/css/portfolio.css", "padding-top: 1.5rem;", "")],
+  ["tests/internal-links.test.mjs", "every link and asset inside the site resolves", "site.css is removed", remove("static/css/site.css")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row names a test that does not exist", replace("docs/behaviour.md", "`every feed item has a title`", "`every feed item has a heading`")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row's Check cell is emptied", replace("docs/behaviour.md", " `no page has a search box` |", " |")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a test the table names is renamed", replace(B, 'test("no page has a search box"', 'test("no page offers search"')],
