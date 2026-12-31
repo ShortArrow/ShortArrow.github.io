@@ -33,6 +33,7 @@ Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the 
 | any page | the visitor presses Portfolio or About | the link has no trailing slash; the host redirects (307 on www, 301 on github.io) to the slash form | one extra round trip | `navigation links to Portfolio and About have no trailing slash`, `Portfolio and About without a slash redirect to the slash form` |
 | any page | the visitor presses Blog | blog.shortarrow.jp opens, in both languages | the blog has no language pair | `the Blog link opens blog.shortarrow.jp on every page` |
 | any page | the visitor follows an outbound link on Portfolio or About | the target responds below 400; crates.io and npm links are checked through their registry APIs, which answer scripts | none for the Figma link | `outbound links on Portfolio and About respond`; none for the Figma link: Figma answers every script with 403 whether the file exists or not |
+| any page | the visitor follows a link, or the browser loads a stylesheet, script or image, inside the site | the target exists in the build | none | `every link and asset inside the site resolves to a built file` |
 | the footer of any page | the visitor presses the privacy policy link | the policy in the page's language opens | none | `every page links the privacy policy of its language from the footer` |
 
 ## Old URLs and generated pages
