@@ -66,6 +66,8 @@ const BREAKS = [
   ["tests/internal-links.test.mjs", "every link and asset inside the site resolves", "site.css is removed", remove("static/css/site.css")],
   ["tests/head-links.test.mjs", "every page links the favicon and the manifest", "the manifest link is removed", replace("layouts/_partials/head/custom-icons.html", '<link rel="manifest" href="{{ "/site.webmanifest" | relURL }}">', "")],
   ["tests/head-links.test.mjs", "every page links the favicon and the manifest", "favicon.ico is removed", remove("static/favicon.ico")],
+  ["tests/stylesheets.test.mjs", "every page loads portfolio.css and site.css", "the site.css link is removed", replace("layouts/_partials/head/custom-styles.html", '<link rel="stylesheet" href="{{ "css/site.css" | relURL }}" media="screen">', "")],
+  ["tests/stylesheets.test.mjs", "no template sits in layouts/partials", "a template is put in layouts/partials", create("layouts/partials/head/extra.html", "")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row names a test that does not exist", replace("docs/behaviour.md", "`every feed item has a title`", "`every feed item has a heading`")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row's Check cell is emptied", replace("docs/behaviour.md", " `no page has a search box` |", " |")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a test the table names is renamed", replace(B, 'test("no page has a search box"', 'test("no page offers search"')],
