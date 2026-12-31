@@ -12,13 +12,13 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { REPO } from "./support/site.mjs";
+import { REPO, hugoEnv } from "./support/site.mjs";
 
 const PROBE_POSTS = 7;
 let siteDir, pagedDir, sourceDir;
 
 function build(source, destination) {
-  const r = spawnSync("hugo", ["--quiet", "--destination", destination], { cwd: source, encoding: "utf8" });
+  const r = spawnSync("hugo", ["--quiet", "--destination", destination], { cwd: source, encoding: "utf8", env: hugoEnv() });
   assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
 }
 

@@ -10,5 +10,5 @@ build_dir=$(mktemp -d "${TMPDIR:-/tmp}/shortarrow-hugo.XXXXXX")
 trap 'rm -rf "$build_dir"' EXIT
 
 printf '%s\n' 'pre-push: building the Hugo site...' >&2
-hugo --minify --destination "$build_dir"
+npm run --silent build -- --minify --destination "$build_dir"
 printf '%s\n' 'pre-push: Hugo build passed.' >&2

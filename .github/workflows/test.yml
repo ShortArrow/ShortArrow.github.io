@@ -19,12 +19,23 @@ jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # shortarrow.github.io: the version in hugo.yml
+          - hugo: 0.173.2
+            package: hugo
+          # www.shortarrow.jp: the default of Cloudflare Workers Builds
+          - hugo: 0.147.7
+            package: hugo_extended
     env:
-      HUGO_VERSION: 0.147.7
+      HUGO_VERSION: ${{ matrix.hugo }}
+      HUGO_PACKAGE: ${{ matrix.package }}
     steps:
       - name: Install Hugo CLI
         run: |
-          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb \
+          wget -O ${{ runner.temp }}/hugo.deb https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${HUGO_PACKAGE}_${HUGO_VERSION}_linux-amd64.deb \
           && sudo dpkg -i ${{ runner.temp }}/hugo.deb
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -41,7 +52,7 @@ jobs:
           cp ./node_modules/@fortawesome/fontawesome-free/webfonts/* ./static/webfonts
       - name: Build the site
         timeout-minutes: 5
-        run: hugo --quiet --destination ${{ runner.temp }}/build
+        run: npm run build -- --quiet --destination ${{ runner.temp }}/build
       - name: Run tests
         timeout-minutes: 10
         env:
@@ -51,6 +62,6 @@ jobs:
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: layout-screenshots
+          name: layout-screenshots-${{ matrix.hugo }}
           path: test-results/
           retention-days: 7
