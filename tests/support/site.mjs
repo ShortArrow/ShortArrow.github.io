@@ -13,6 +13,7 @@ import { mkdtempSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, extname, normalize, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { hugoEnv } from "../../tools/hugo.mjs";
 
 export const REPO = resolve(import.meta.dirname, "..", "..");
 
@@ -25,12 +26,13 @@ const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "
 /**
  * Builds the site with Hugo into a new temporary directory.
  * @param {string} prefix  name prefix of the temporary directory
+ * @param {object} env  extra environment variables for hugo
  * @returns {string} the directory; the caller removes it
  */
-export function buildSite(prefix) {
+export function buildSite(prefix, env) {
   const buildDir = mkdtempSync(join(tmpdir(), prefix));
-  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  const r = spawnSync("hugo", ["--destination", buildDir], { cwd: REPO, encoding: "utf8", env: hugoEnv(env) });
+  assert.equal(r.status, 0, `hugo failed:\n${r.stdout}${r.stderr}`);
   return buildDir;
 }
 

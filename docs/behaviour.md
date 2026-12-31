@@ -35,6 +35,8 @@ Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the 
 | any page | the visitor follows an outbound link on Portfolio or About | the target responds below 400; crates.io and npm links are checked through their registry APIs, which answer scripts | none for the Figma link | `outbound links on Portfolio and About respond`; none for the Figma link: Figma answers every script with 403 whether the file exists or not |
 | any page | the visitor follows a link, or the browser loads a stylesheet, script or image, inside the site | the target exists in the build | none | `every link and asset inside the site resolves to a built file` |
 | any page with the theme's `<head>` | the browser reads the page's `<head>` | the page links the favicon and the web app manifest, and both files exist in the build | none | `every page links the favicon and the manifest, and both are built` |
+| any page with the theme's `<head>` on www.shortarrow.jp | the browser reads the page's `<head>` | the page links portfolio.css and site.css | none | `every page of www.shortarrow.jp links portfolio.css and site.css` |
+| any page with the theme's `<head>` on shortarrow.github.io | the browser reads the page's `<head>` | the page links neither, so Portfolio cards and the footer keep the theme's plain look | the two hosts look different on purpose, set by `params.siteStylesheets` | `no page of shortarrow.github.io links portfolio.css or site.css` |
 | the footer of any page | the visitor presses the privacy policy link | the policy in the page's language opens | none | `every page links the privacy policy of its language from the footer` |
 | any page except a redirect page | the visitor looks at the footer | the footer is there and its policy link reads プライバシーポリシー on Japanese pages and Privacy Policy on English pages | none | `every page but a redirect stub has a footer whose policy link is labelled in its language` |
 
@@ -44,6 +46,7 @@ Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the 
 |---|---|---|---|---|
 | `/ja/` | the visitor opens it | a meta refresh sends them to `/` | none | `redirect stubs send /ja/ to the top and page 1 of a list to the list` |
 | `/tags/page/1/`, `/categories/page/1/` and the English ones | the visitor opens them | a meta refresh sends them to the list page | none | `redirect stubs send /ja/ to the top and page 1 of a list to the list` |
+| any redirect page | a search engine reads it | it carries `noindex` and names the page it sends to as canonical | none | `every redirect stub asks search engines not to index it and names its target as canonical` |
 | `/tags/`, `/categories/` | the visitor opens them | an empty list page | the site has no tags or categories; the pages exist only because Hugo makes them | `the tags and categories pages list nothing` |
 | search | the visitor looks for a search box | there is none | none | `no page has a search box` |
 

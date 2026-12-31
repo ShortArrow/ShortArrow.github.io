@@ -1,8 +1,10 @@
 {
   "scripts": {
+    "build": "node tools/hugo.mjs",
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
   },
   "dependencies": {
-    "@fortawesome/fontawesome-free": "^6.7.2"
+    "@fortawesome/fontawesome-free": "^6.7.2",
+    "sass-embedded": "2.3.0"
   }
 }

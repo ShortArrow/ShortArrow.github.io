@@ -110,6 +110,17 @@ test("redirect stubs send /ja/ to the top and page 1 of a list to the list", () 
   }
 });
 
+test("every redirect stub asks search engines not to index it and names its target as canonical", () => {
+  const stubs = readdirSync(buildDir, { recursive: true }).filter((f) => f.endsWith(".html") && /http-equiv=["']?refresh/.test(read(f)));
+  assert.ok(stubs.length > 0, "the build has no redirect stub");
+  for (const file of stubs) {
+    const html = read(file);
+    assert.match(html, /<meta name=["']?robots["']? content=["']?noindex["']?>/, `${file}: no noindex`);
+    const target = html.match(/http-equiv=["']?refresh["']? content=["']?0; url=([^"' >]+)/)[1];
+    assert.equal(html.match(/<link rel=["']?canonical["']? href=["']?([^"' >]+)/)?.[1], target, `${file}: canonical is not the redirect target`);
+  }
+});
+
 test("the tags and categories pages list nothing", () => {
   for (const file of ["tags/index.html", "categories/index.html", "en/tags/index.html", "en/categories/index.html"]) {
     const list = read(file).match(/<section class=["']?container list["']?>([\s\S]*?)<\/section>/);

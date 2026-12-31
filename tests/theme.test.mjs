@@ -13,13 +13,14 @@ import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, 
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { REPO } from "./support/site.mjs";
+import { hugoEnv } from "../tools/hugo.mjs";
 
 const PROBE_POSTS = 7;
 let siteDir, pagedDir, sourceDir;
 
 function build(source, destination) {
-  const r = spawnSync("hugo", ["--quiet", "--destination", destination], { cwd: source, encoding: "utf8" });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  const r = spawnSync("hugo", ["--destination", destination], { cwd: source, encoding: "utf8", env: hugoEnv() });
+  assert.equal(r.status, 0, `hugo failed:\n${r.stdout}${r.stderr}`);
 }
 
 const SKIP = new Set([".git", "node_modules", "test-results", "public", "resources"]);

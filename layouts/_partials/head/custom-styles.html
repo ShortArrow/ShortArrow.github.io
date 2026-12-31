@@ -1,2 +1,5 @@
+{{- /* Whether a host links these two is its own setting: see params.siteStylesheets in config.toml. */ -}}
+{{ if site.Params.siteStylesheets }}
 <link rel="stylesheet" href="{{ "css/portfolio.css" | relURL }}" media="screen">
 <link rel="stylesheet" href="{{ "css/site.css" | relURL }}" media="screen">
+{{ end }}
