@@ -22,7 +22,7 @@ PowerShell users should run:
 
 The script runs `npm ci`, copies Font Awesome web fonts into `static/webfonts/`, and installs `.githooks/pre-push`. The setup is for an ordinary clone, not a Git worktree. The hook builds the site with Hugo before each push and allows the push without a build when Hugo is not on `PATH`.
 
-Run `npm ci` and then `npm run build` to build the site. Do not run bare `hugo`: Hugo 0.173.2 needs Dart Sass, and `npm ci` installs it as `sass-embedded`; `npm run build` puts the `sass` command on Hugo's `PATH`. Pass Hugo arguments after `--`, for example `npm run build -- --minify`. CI uses Hugo 0.173.2 for the GitHub Pages build and one test job, and Hugo 0.147.7 for the other test job that covers the Cloudflare Workers Build for www.shortarrow.jp.
+After the setup script, run only `npm run build` to build the site. After changing `.githooks/pre-push`, run the setup script again because it copies the hook into `.git/hooks`. Do not run bare `hugo`: Hugo 0.173.2 needs Dart Sass, and `npm ci` installs it as `sass-embedded`; `npm run build` puts the `sass` command on Hugo's `PATH`. Pass Hugo arguments after `--`, for example `npm run build -- --minify`. CI uses Hugo 0.173.2 for the GitHub Pages build and one test job, and Hugo 0.147.7 for the other test job that covers the Cloudflare Workers Build for www.shortarrow.jp.
 
 ## Tests
 
