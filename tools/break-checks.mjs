@@ -52,6 +52,8 @@ const BREAKS = [
   ["tests/absolute-urls.test.mjs", "sitemaps, feeds and og:url", "baseURL becomes '/'", replace("config.toml", "baseURL = 'https://www.shortarrow.jp/'", "baseURL = '/'")],
   ["tests/privacy-page.test.mjs", "privacy policy describes Cloudflare Web Analytics", "the Japanese policy stops naming Cloudflare Web Analytics", replace("content/ja/privacy.md", "Cloudflare Web Analytics", "an analytics service")],
   ["tests/privacy-page.test.mjs", "every page links the privacy policy", "the footer always links the English policy", replace("layouts/_partials/footer.html", '"privacy/" | relLangURL', '"en/privacy/" | relURL')],
+  ["tests/privacy-page.test.mjs", "every page but a redirect stub", "the Japanese link reads 'Privacy Policy'", replace("i18n/ja.toml", "プライバシーポリシー", "Privacy Policy")],
+  ["tests/privacy-page.test.mjs", "every page but a redirect stub", "the 404 page loses the footer", replace("layouts/_partials/footer.html", '<footer class="footer">', '<footer class="{{ if ne .Kind "404" }}footer{{ end }}">')],
   ["tests/footer-layout.test.mjs", "colour scheme toggle does not cover", "the footer loses the room kept for the toggle", replace("static/css/site.css", "padding-bottom: 5rem;", "")],
   ["tests/portfolio-layout.test.mjs", "portfolio cards keep links inside", "the card title loses the room under the badge", replace("static/css/portfolio.css", "padding-top: 1.5rem;", "")],
   ["tests/internal-links.test.mjs", "every link and asset inside the site resolves", "site.css is removed", remove("static/css/site.css")],

@@ -36,6 +36,7 @@ Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the 
 | any page | the visitor follows a link, or the browser loads a stylesheet, script or image, inside the site | the target exists in the build | none | `every link and asset inside the site resolves to a built file` |
 | any page with the theme's `<head>` | the browser reads the page's `<head>` | the page links the favicon and the web app manifest, and both files exist in the build | none | `every page links the favicon and the manifest, and both are built` |
 | the footer of any page | the visitor presses the privacy policy link | the policy in the page's language opens | none | `every page links the privacy policy of its language from the footer` |
+| any page except a redirect page | the visitor looks at the footer | the footer is there and its policy link reads プライバシーポリシー on Japanese pages and Privacy Policy on English pages | none | `every page but a redirect stub has a footer whose policy link is labelled in its language` |
 
 ## Old URLs and generated pages
 
