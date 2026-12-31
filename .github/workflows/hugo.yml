@@ -59,7 +59,7 @@ jobs:
           # shortarrow.github.io does not link portfolio.css and site.css
           # (params.siteStylesheets in config.toml).
           HUGO_PARAMS_SITESTYLESHEETS: "false"
-        # npm puts the sass command from node_modules on PATH; Hugo needs it.
+        # tools/hugo.mjs puts the sass command on PATH; Hugo needs it.
         run: |
           npm run build -- \
             --minify \

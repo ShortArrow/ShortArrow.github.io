@@ -1,6 +1,6 @@
 {
   "scripts": {
-    "build": "hugo",
+    "build": "node tools/hugo.mjs",
     "test": "node --test --test-concurrency=1 \"tests/*.test.mjs\""
   },
   "dependencies": {

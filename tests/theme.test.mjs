@@ -12,7 +12,8 @@ import { spawnSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { REPO, hugoEnv } from "./support/site.mjs";
+import { REPO } from "./support/site.mjs";
+import { hugoEnv } from "../tools/hugo.mjs";
 
 const PROBE_POSTS = 7;
 let siteDir, pagedDir, sourceDir;

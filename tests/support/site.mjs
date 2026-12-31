@@ -11,8 +11,9 @@ import { spawn, spawnSync } from "node:child_process";
 import { createServer } from "node:http";
 import { mkdtempSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { delimiter, join, extname, normalize, resolve } from "node:path";
+import { join, extname, normalize, resolve } from "node:path";
 import { setTimeout as sleep } from "node:timers/promises";
+import { hugoEnv } from "../../tools/hugo.mjs";
 
 export const REPO = resolve(import.meta.dirname, "..", "..");
 
@@ -21,12 +22,6 @@ const CHROME =
   ["C:/Program Files/Google/Chrome/Application/chrome.exe", "/usr/bin/google-chrome", "/usr/bin/chromium"].find(existsSync);
 
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".xml": "application/xml" };
-
-/** The environment for running hugo: node_modules/.bin comes first on PATH, because Hugo needs the sass command in it. */
-export function hugoEnv(extra = {}) {
-  const path = Object.keys(process.env).find((k) => k.toUpperCase() === "PATH");
-  return { ...process.env, [path]: join(REPO, "node_modules", ".bin") + delimiter + process.env[path], ...extra };
-}
 
 /**
  * Builds the site with Hugo into a new temporary directory.
