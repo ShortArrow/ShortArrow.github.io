@@ -41,6 +41,8 @@ const BREAKS = [
   [B, "navigation links to Portfolio and About", "the English Portfolio menu link gets a trailing slash", replace("config.toml", 'url = "/en/portfolio"', 'url = "/en/portfolio/"')],
   [B, "the Blog link opens", "the English Blog menu link points elsewhere", replace("config.toml", 'url = "https://blog.shortarrow.jp"', 'url = "https://example.com"')],
   [B, "redirect stubs send", "Japanese moves into /ja/ (the config key's typo fixed)", replace("config.toml", "defaultContetLanguageInSubdir", "defaultContentLanguageInSubdir")],
+  [B, "every redirect stub asks", "the redirect template loses noindex", replace("layouts/alias.html", '    <meta name="robots" content="noindex">', "")],
+  [B, "every redirect stub asks", "the canonical link points at the top", replace("layouts/alias.html", '<link rel="canonical" href="{{ .Permalink }}">', '<link rel="canonical" href="{{ "/" | absURL }}">')],
   [B, "the tags and categories pages list nothing", "About gets a tag", replace("content/ja/about.md", "title: About", 'title: About\ntags: ["x"]')],
   [B, "no page has a search box", "the footer gets a search box", replace("layouts/_partials/footer.html", "{{- /*", '<input type="search">\n{{- /*')],
   [B, "the menu opens through a checkbox", "the header loses the menu checkbox", replace("layouts/_partials/header.html", '<input type="checkbox" id="menu-toggle" />', "")],
