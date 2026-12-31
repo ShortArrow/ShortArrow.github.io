@@ -46,6 +46,7 @@ Two hosts serve the site: www.shortarrow.jp (Cloudflare Workers, built with the 
 |---|---|---|---|---|
 | `/ja/` | the visitor opens it | a meta refresh sends them to `/` | none | `redirect stubs send /ja/ to the top and page 1 of a list to the list` |
 | `/tags/page/1/`, `/categories/page/1/` and the English ones | the visitor opens them | a meta refresh sends them to the list page | none | `redirect stubs send /ja/ to the top and page 1 of a list to the list` |
+| any redirect page | a search engine reads it | it carries `noindex` and names the page it sends to as canonical | none | `every redirect stub asks search engines not to index it and names its target as canonical` |
 | `/tags/`, `/categories/` | the visitor opens them | an empty list page | the site has no tags or categories; the pages exist only because Hugo makes them | `the tags and categories pages list nothing` |
 | search | the visitor looks for a search box | there is none | none | `no page has a search box` |
 
