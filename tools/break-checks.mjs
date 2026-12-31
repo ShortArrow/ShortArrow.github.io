@@ -55,6 +55,8 @@ const BREAKS = [
   ["tests/footer-layout.test.mjs", "colour scheme toggle does not cover", "the footer loses the room kept for the toggle", replace("static/css/site.css", "padding-bottom: 5rem;", "")],
   ["tests/portfolio-layout.test.mjs", "portfolio cards keep links inside", "the card title loses the room under the badge", replace("static/css/portfolio.css", "padding-top: 1.5rem;", "")],
   ["tests/internal-links.test.mjs", "every link and asset inside the site resolves", "site.css is removed", remove("static/css/site.css")],
+  ["tests/head-links.test.mjs", "every page links the favicon and the manifest", "the manifest link is removed", replace("layouts/_partials/head/custom-icons.html", '<link rel="manifest" href="{{ "/site.webmanifest" | relURL }}">', "")],
+  ["tests/head-links.test.mjs", "every page links the favicon and the manifest", "favicon.ico is removed", remove("static/favicon.ico")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row names a test that does not exist", replace("docs/behaviour.md", "`every feed item has a title`", "`every feed item has a heading`")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row's Check cell is emptied", replace("docs/behaviour.md", " `no page has a search box` |", " |")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a test the table names is renamed", replace(B, 'test("no page has a search box"', 'test("no page offers search"')],

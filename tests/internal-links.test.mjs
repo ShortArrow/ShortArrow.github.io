@@ -9,19 +9,15 @@
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { existsSync, readFileSync, readdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { REPO } from "./support/site.mjs";
+import { buildSite } from "./support/site.mjs";
 
 const SITE = "https://www.shortarrow.jp/";
 let buildDir;
 
 before(() => {
-  buildDir = mkdtempSync(join(tmpdir(), "links-build-"));
-  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  buildDir = buildSite("links-build-");
 });
 
 after(() => rmSync(buildDir, { recursive: true, force: true }));

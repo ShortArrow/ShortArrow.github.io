@@ -81,18 +81,16 @@ function inspectCards() {
     for (let n; (n = walker.nextNode()); ) {
       if (n.parentElement.closest("a") || n.data.trim() !== "/") continue;
       if (!n.parentElement.closest("p")?.querySelector("a")) continue;
-      {
-        separators++;
-        const i = n.data.indexOf("/");
-        const range = document.createRange();
-        range.setStart(n, i);
-        range.setEnd(n, i + 1);
-        const s = range.getBoundingClientRect();
-        const em = parseFloat(getComputedStyle(n.parentElement).fontSize);
-        const near = links.some((a) => [...a.getClientRects()].some((r) => sameLine(r, s) && Math.min(Math.abs(s.left - r.right), Math.abs(r.left - s.right)) <= em));
-        if (!near) problems.push(`"/" is not next to a link (x=${Math.round(s.left)})`);
-        if (!inside(s, box)) problems.push(`"/" outside card`);
-      }
+      separators++;
+      const i = n.data.indexOf("/");
+      const range = document.createRange();
+      range.setStart(n, i);
+      range.setEnd(n, i + 1);
+      const s = range.getBoundingClientRect();
+      const em = parseFloat(getComputedStyle(n.parentElement).fontSize);
+      const near = links.some((a) => [...a.getClientRects()].some((r) => sameLine(r, s) && Math.min(Math.abs(s.left - r.right), Math.abs(r.left - s.right)) <= em));
+      if (!near) problems.push(`"/" is not next to a link (x=${Math.round(s.left)})`);
+      if (!inside(s, box)) problems.push(`"/" outside card`);
     }
     const badge = badgeRect(card);
     if (badge && !inside(badge, box)) problems.push("platform badge sticks out of the card");

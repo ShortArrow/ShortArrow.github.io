@@ -23,15 +23,25 @@ const CHROME =
 const MIME = { ".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon", ".woff2": "font/woff2", ".woff": "font/woff", ".ttf": "font/ttf", ".json": "application/json", ".xml": "application/xml" };
 
 /**
+ * Builds the site with Hugo into a new temporary directory.
+ * @param {string} prefix  name prefix of the temporary directory
+ * @returns {string} the directory; the caller removes it
+ */
+export function buildSite(prefix) {
+  const buildDir = mkdtempSync(join(tmpdir(), prefix));
+  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
+  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  return buildDir;
+}
+
+/**
  * Builds and serves the site and starts Chrome.
  * @returns {Promise<{ baseUrl: string, cdp: { send: Function, once: Function }, open: Function, close: Function }>}
  *   `open(path, width)` loads `path` at `width` CSS px in dark mode and waits for fonts;
  *   `close()` stops everything and removes the temporary directories.
  */
 export async function startSite() {
-  const buildDir = mkdtempSync(join(tmpdir(), "site-build-"));
-  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  const buildDir = buildSite("site-build-");
 
   const server = createServer((req, res) => {
     let p = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
