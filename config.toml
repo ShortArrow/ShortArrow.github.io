@@ -1,5 +1,4 @@
 baseURL = 'https://www.shortarrow.jp/'
-languageCode = 'ja'
 DefaultContentLanguage = "ja"
 defaultContetLanguageInSubdir = true
 hasCJKLanguage = true
@@ -9,6 +8,10 @@ theme =  ["github.com/luizdepra/hugo-coder"]
 pagerSize = 3
 
 [params]
+# Link the site's own css/portfolio.css and css/site.css on every page.
+# www.shortarrow.jp links them; .github/workflows/hugo.yml turns this off for
+# shortarrow.github.io, whose plain look is the owner's choice.
+siteStylesheets = true
 enableTwemoji = true
 colorScheme = "auto"
 # dir name of your main content (default is `content/posts`).
@@ -83,7 +86,6 @@ site = ""
 [languages]
 [languages.en]
 contentDir = 'content/en'
-languageName = "English"
 title = "ShortArrow"
 owner = "ShortArrow"
 keywords = "neovim, nvim, cheetsheet"
@@ -91,15 +93,18 @@ keywords = "neovim, nvim, cheetsheet"
 
 [languages.ja]
 contentDir = 'content/ja'
-languageName = "Japanese"
 title = "ShortArrow"
 owner = "ShortArrow"
 keywords = "neovim, nvim, cheetsheet"
 # copyright = "(c)  ShortArrow"
 
+[languages.en.params]
+languageLabel = "English"
 [languages.en.params.logo]
 logoText = "ShortArrow"
 logoHomeLink = "/en"
+[languages.ja.params]
+languageLabel = "Japanese"
 [languages.ja.params.logo]
 logoText = "ShortArrow"
 logoHomeLink = "/"
