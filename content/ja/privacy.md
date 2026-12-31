@@ -2,8 +2,6 @@
 title: プライバシーポリシー
 ---
 
-# プライバシーポリシー
-
 このサイト（www.shortarrow.jp）は、どのページがどのくらい読まれているかを知るために、Cloudflare Web Analytics を使っています。
 
 ## 計測の仕組み
