@@ -1,10 +1,11 @@
-baseURL = '/'
+baseURL = 'https://www.shortarrow.jp/'
 languageCode = 'ja'
 DefaultContentLanguage = "ja"
 defaultContetLanguageInSubdir = true
 hasCJKLanguage = true
 
-[pagenation]
+theme =  ["github.com/luizdepra/hugo-coder"]
+[pagination]
 pagerSize = 3
 
 [params]

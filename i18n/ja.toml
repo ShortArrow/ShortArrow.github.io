@@ -1,1 +1,5 @@
 privacy_policy = "プライバシーポリシー"
+pagination_first = "最初のページ"
+pagination_prev = "前のページ"
+pagination_next = "次のページ"
+pagination_last = "最後のページ"

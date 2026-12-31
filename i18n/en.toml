@@ -1,1 +1,5 @@
 privacy_policy = "Privacy Policy"
+pagination_first = "First page"
+pagination_prev = "Previous page"
+pagination_next = "Next page"
+pagination_last = "Last page"

@@ -4,3 +4,40 @@
 footer.footer {
   padding-bottom: 5rem;
 }
+
+/* The colour-scheme button's icon on hover keeps 7:1 against the button's own
+   fill (#e0e0e0 light, #424242 dark), which the site link colour does not.
+   Below 769px the theme keeps the icon's resting colour on hover; so does this. */
+@media (min-width: 769px) {
+  .float-container a:hover,
+  .float-container a:focus {
+    color: #0b3d91;
+  }
+
+  body.colorscheme-dark .float-container a:hover,
+  body.colorscheme-dark .float-container a:focus {
+    color: #bbdefb;
+  }
+}
+
+@media (min-width: 769px) and (prefers-color-scheme: dark) {
+  body.colorscheme-auto .float-container a:hover,
+  body.colorscheme-auto .float-container a:focus {
+    color: #bbdefb;
+  }
+}
+
+/* The theme draws the button at half opacity, which halves the icon's contrast
+   to under 4:1; drawn opaque, its resting icon reaches 7:1 in both schemes. */
+.float-container a,
+.float-container a:hover,
+.float-container a:focus {
+  opacity: 1;
+}
+
+/* A long URL or code span has no break point and would widen the page past a
+   phone screen; let it break anywhere when the line has no room for it. */
+.content a,
+.content code {
+  overflow-wrap: anywhere;
+}

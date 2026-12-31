@@ -1,0 +1,7 @@
+# Version updates for the workflow actions, once a week.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

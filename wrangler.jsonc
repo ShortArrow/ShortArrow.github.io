@@ -3,7 +3,8 @@
   "name": "shortarrow-github-io",
   "compatibility_date": "2026-08-12",
   "assets": {
-    "directory": "./public"
+    "directory": "./public",
+    "not_found_handling": "404-page"
   }
 }
 

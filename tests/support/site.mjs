@@ -58,7 +58,8 @@ export async function startSite() {
   const profileDir = mkdtempSync(join(tmpdir(), "site-chrome-"));
   const chrome = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profileDir}`, "--no-first-run", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });
   const portFile = join(profileDir, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !existsSync(portFile); i++) await sleep(100);
+  for (let i = 0; i < 600 && !existsSync(portFile); i++) await sleep(100);
+  assert.ok(existsSync(portFile), `Chrome did not start within 60 s: ${CHROME}`);
   const port = readFileSync(portFile, "utf8").split("\n")[0];
   const targets = await (await fetch(`http://127.0.0.1:${port}/json/list`)).json();
   const ws = new WebSocket(targets.find((t) => t.type === "page").webSocketDebuggerUrl);
@@ -82,7 +83,8 @@ export async function startSite() {
   };
   await cdp.send("Page.enable");
 
-  async function open(path, width) {
+  /** Opens `path` at `width`. A page wider than the window widens it on a mobile viewport; allowWiderPage accepts that. */
+  async function open(path, width, { allowWiderPage = false } = {}) {
     await cdp.send("Emulation.setDeviceMetricsOverride", { width, height: 900, deviceScaleFactor: 1, mobile: width < 768 });
     await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "dark" }] });
     const loaded = cdp.once("Page.loadEventFired");
@@ -90,7 +92,7 @@ export async function startSite() {
     await loaded;
     await cdp.send("Runtime.evaluate", { expression: "document.fonts.ready", awaitPromise: true });
     const inner = await cdp.send("Runtime.evaluate", { expression: "innerWidth", returnByValue: true });
-    assert.equal(inner.result.value, width, "viewport width was not applied");
+    if (!allowWiderPage) assert.equal(inner.result.value, width, "viewport width was not applied");
   }
 
   async function close() {
@@ -101,5 +103,5 @@ export async function startSite() {
     for (const d of [buildDir, profileDir]) try { rmSync(d, { recursive: true, force: true }); } catch {}
   }
 
-  return { baseUrl, cdp, open, close };
+  return { baseUrl, buildDir, cdp, open, close };
 }
