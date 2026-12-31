@@ -6,7 +6,7 @@ This is SSG repo of my portfolio portal site.
 
 ## Development
 
-Prerequisites are Hugo extended edition, Go, Git, and Node.js 22 or later with npm. The site uses Hugo and the hugo-coder theme as a Hugo module.
+Prerequisites are Hugo 0.170.0 or later, Go, Git, and Node.js 22 or later with npm. Hugo 0.147.7 still requires the extended edition. The site uses Hugo and the hugo-coder theme as a Hugo module.
 
 Run the setup script from the repository root once in an ordinary clone:
 
