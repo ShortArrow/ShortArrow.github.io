@@ -52,7 +52,7 @@ jobs:
           cp ./node_modules/@fortawesome/fontawesome-free/webfonts/* ./static/webfonts
       - name: Build the site
         timeout-minutes: 5
-        run: npm run build -- --quiet --destination ${{ runner.temp }}/build
+        run: npm run build -- --destination ${{ runner.temp }}/build
       - name: Run tests
         timeout-minutes: 10
         env:

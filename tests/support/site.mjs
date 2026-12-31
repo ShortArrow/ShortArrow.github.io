@@ -36,8 +36,8 @@ export function hugoEnv(extra = {}) {
  */
 export function buildSite(prefix, env) {
   const buildDir = mkdtempSync(join(tmpdir(), prefix));
-  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8", env: hugoEnv(env) });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  const r = spawnSync("hugo", ["--destination", buildDir], { cwd: REPO, encoding: "utf8", env: hugoEnv(env) });
+  assert.equal(r.status, 0, `hugo failed:\n${r.stdout}${r.stderr}`);
   return buildDir;
 }
 
