@@ -22,7 +22,7 @@ PowerShell users should run:
 
 The script runs `npm ci`, copies Font Awesome web fonts into `static/webfonts/`, and installs `.githooks/pre-push`. The setup is for an ordinary clone, not a Git worktree. The hook builds the site with Hugo before each push and allows the push without a build when Hugo is not on `PATH`.
 
-CI uses Hugo 0.147.0 in `.github/workflows/hugo.yml` and Hugo 0.147.7 in `.github/workflows/test.yml`.
+Run `npm ci` and then `npm run build` to build the site. Do not run bare `hugo`: Hugo 0.173.2 needs Dart Sass, and `npm ci` installs it as `sass-embedded`; `npm run build` puts the `sass` command on Hugo's `PATH`. Pass Hugo arguments after `--`, for example `npm run build -- --minify`. CI uses Hugo 0.173.2 for the GitHub Pages build and one test job, and Hugo 0.147.7 for the other test job that covers the Cloudflare Workers Build for www.shortarrow.jp.
 
 ## Tests
 
@@ -34,7 +34,7 @@ The tests need the same tools as Development plus Chrome. They build the site wi
 
 ## Deployment
 
-Pushing to `main` runs `.github/workflows/hugo.yml`. It builds the site and deploys it to GitHub Pages at <https://shortarrow.github.io/>.
+Pushing to `main` runs `.github/workflows/hugo.yml`. It builds the site and deploys it to GitHub Pages at <https://shortarrow.github.io/>. The Pages build turns off links to `css/portfolio.css` and `css/site.css` by setting `params.siteStylesheets` to false.
 
 The same push also triggers Cloudflare Workers Builds. It builds and deploys the site to <https://www.shortarrow.jp/>. The static-asset settings are in `wrangler.jsonc`. The Workers Builds command is set in the Cloudflare dashboard, not in this repository.
 
