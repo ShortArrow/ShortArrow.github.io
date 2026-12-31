@@ -1,7 +1,6 @@
 /**
- * The site's own <head> additions (layouts/_partials/head/custom-icons.html):
- * every built page with the theme's <head> links the favicon and the web app manifest,
- * and both files are in the build.
+ * Every built page that has the theme's <head> links the favicon and the web app
+ * manifest, and both files are built.
  *
  * Requires: hugo on PATH (see tests/support/site.mjs). Run: node --test tests/
  */
