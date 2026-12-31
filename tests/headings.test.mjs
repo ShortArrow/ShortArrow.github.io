@@ -10,18 +10,14 @@
  */
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { readFileSync, readdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
-import { REPO } from "./support/site.mjs";
+import { buildSite } from "./support/site.mjs";
 
 let buildDir;
 
 before(() => {
-  buildDir = mkdtempSync(join(tmpdir(), "headings-build-"));
-  const r = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
-  assert.equal(r.status, 0, `hugo failed:\n${r.stderr}`);
+  buildDir = buildSite("headings-build-");
 });
 
 after(() => rmSync(buildDir, { recursive: true, force: true }));
