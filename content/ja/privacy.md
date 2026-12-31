@@ -31,8 +31,6 @@ Cloudflare の説明では、Cloudflare Web Analytics は次のとおりです�
 
 Cloudflare が配信する www.shortarrow.jp では、Cloudflare がすべてのページにボット判定（JavaScript Detections）のスクリプトを差し込みますが、GitHub Pages が配信する shortarrow.github.io にはそのようなスクリプトはありません。このスクリプトはブラウザ側の手がかりから、アクセスが自動化されたもの（ボット）かどうかを判定します。判定の結果は、Cloudflare が置く `cf_clearance` という Cookie に入ります。
 
-Cloudflare の説明では、判定の結果だけではアクセスを止めません。止めるには、サイトの持ち主が判定の結果を使うルールを作る必要があります。このサイトにはそのルールがなく、判定の結果で止めているアクセスはありません。
-
 ## このサイト自身が保存する情報
 
 このサイト自身は Cookie を置きません。

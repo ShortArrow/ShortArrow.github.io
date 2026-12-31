@@ -31,8 +31,6 @@ According to Cloudflare, Cloudflare Web Analytics:
 
 On www.shortarrow.jp, which is served by Cloudflare, Cloudflare inserts a bot detection script (JavaScript Detections) into every page, but the copy at shortarrow.github.io, served by GitHub Pages, has no such script. The script uses signals from the browser to judge whether a visit is automated, that is, made by a bot. Cloudflare stores the result in a cookie named `cf_clearance`, which Cloudflare sets.
 
-According to Cloudflare, the result on its own blocks nothing; a site owner must create a rule that uses it. This site has no such rule, so no visit is blocked because of the result.
-
 ## What this site itself stores
 
 This site itself sets no cookies.
