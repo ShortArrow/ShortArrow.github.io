@@ -13,9 +13,9 @@
  */
 import { spawnSync } from "node:child_process";
 import { createServer } from "node:http";
-import { existsSync, mkdtempSync, readFileSync, renameSync, rmSync, statSync, writeFileSync, mkdirSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { buildSite } from "../tests/support/site.mjs";
 
 const REPO = resolve(import.meta.dirname, "..");
 const p = (f) => join(REPO, f);
@@ -24,14 +24,6 @@ const p = (f) => join(REPO, f);
 const replace = (file, from, to) => ({ file, from, to });
 /** Returns a change that hides `file` for the run. */
 const remove = (file) => ({ remove: file });
-/** Returns a change that creates `file` with `content` for the run. */
-const create = (file, content) => ({ create: file, content });
-
-function themeHeader() {
-  const r = spawnSync("hugo", ["config", "mounts"], { cwd: REPO, encoding: "utf8" });
-  const dir = r.stdout.match(/"dir":\s*"([^"]*hugo-coder[^"]*)"/)?.[1].replaceAll("\\\\", "\\");
-  return readFileSync(join(dir, "layouts", "_partials", "header.html"), "utf8");
-}
 
 /** Returns a change that leaves the footer out of the 404 pages. */
 function footerExceptOn404() {
@@ -51,7 +43,7 @@ const BREAKS = [
   [B, "redirect stubs send", "Japanese moves into /ja/ (the config key's typo fixed)", replace("config.toml", "defaultContetLanguageInSubdir", "defaultContentLanguageInSubdir")],
   [B, "the tags and categories pages list nothing", "About gets a tag", replace("content/ja/about.md", "title: About", 'title: About\ntags: ["x"]')],
   [B, "no page has a search box", "the footer gets a search box", replace("layouts/_partials/footer.html", "{{- /*", '<input type="search">\n{{- /*')],
-  [B, "the menu opens through a checkbox", "the header loses the menu checkbox", () => create("layouts/_partials/header.html", themeHeader().replace(/<input type="checkbox" id="menu-toggle"[^>]*>/, ""))],
+  [B, "the menu opens through a checkbox", "the header loses the menu checkbox", replace("layouts/_partials/header.html", '<input type="checkbox" id="menu-toggle" />', "")],
   [B, "pages start in the system colour scheme", "the colour scheme is fixed to dark", replace("config.toml", 'colorScheme = "auto"', 'colorScheme = "dark"')],
   [B, "portfolio card text may break", "card text no longer breaks inside words", replace("static/css/portfolio.css", "overflow-wrap: anywhere", "overflow-wrap: normal")],
   ["tests/headings.test.mjs", "every page has exactly one h1", "About gets a second h1", replace("content/ja/about.md", "## どんな性格？", "# Dup\n\n## どんな性格？")],
@@ -66,6 +58,10 @@ const BREAKS = [
   ["tests/internal-links.test.mjs", "every link and asset inside the site resolves", "site.css is removed", remove("static/css/site.css")],
   ["tests/head-links.test.mjs", "every page links the favicon and the manifest", "the manifest link is removed", replace("layouts/_partials/head/custom-icons.html", '<link rel="manifest" href="{{ "/site.webmanifest" | relURL }}">', "")],
   ["tests/head-links.test.mjs", "every page links the favicon and the manifest", "favicon.ico is removed", remove("static/favicon.ico")],
+  ["tests/stylesheets.test.mjs", "every page of www.shortarrow.jp links", "the site.css link is removed", replace("layouts/_partials/head/custom-styles.html", '<link rel="stylesheet" href="{{ "css/site.css" | relURL }}" media="screen">', "")],
+  ["tests/stylesheets.test.mjs", "no page of shortarrow.github.io links", "the template ignores the setting", replace("layouts/_partials/head/custom-styles.html", "if site.Params.siteStylesheets", "if true")],
+  ["tests/stylesheets.test.mjs", "no page of shortarrow.github.io links", "the Pages build stops turning the setting off", replace(".github/workflows/hugo.yml", 'HUGO_PARAMS_SITESTYLESHEETS: "false"', 'HUGO_PARAMS_SITESTYLESHEETS: "true"')],
+  [B, "each language link opens", "the language label is missing", replace("config.toml", 'languageLabel = "English"', "")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row names a test that does not exist", replace("docs/behaviour.md", "`every feed item has a title`", "`every feed item has a heading`")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a row's Check cell is emptied", replace("docs/behaviour.md", " `no page has a search box` |", " |")],
   ["tests/behaviour-table.test.mjs", "every row of docs/behaviour.md", "a test the table names is renamed", replace(B, 'test("no page has a search box"', 'test("no page offers search"')],
@@ -75,7 +71,6 @@ const BREAKS = [
 function apply(change) {
   if (typeof change === "function") change = change();
   if (change.remove) { renameSync(p(change.remove), p(change.remove) + ".broken"); return () => renameSync(p(change.remove) + ".broken", p(change.remove)); }
-  if (change.create) { mkdirSync(dirname(p(change.create)), { recursive: true }); writeFileSync(p(change.create), change.content); return () => rmSync(p(change.create)); }
   const before = readFileSync(p(change.file), "utf8");
   if (!before.includes(change.from)) throw new Error(`${change.file} does not contain ${JSON.stringify(change.from)}`);
   writeFileSync(p(change.file), before.replaceAll(change.from, change.to));
@@ -126,9 +121,7 @@ for (const [file, name, what, change] of BREAKS) {
 
 const liveWanted = LIVE_BREAKS.filter(([, name, what]) => name.includes(filter) || what.includes(filter));
 if (liveWanted.length) {
-  const buildDir = mkdtempSync(join(tmpdir(), "break-live-"));
-  const b = spawnSync("hugo", ["--quiet", "--destination", buildDir], { cwd: REPO, encoding: "utf8" });
-  if (b.status !== 0) throw new Error(b.stderr);
+  const buildDir = buildSite("break-live-");
   const host = await brokenHost(buildDir);
   try {
     for (const [file, name, what] of liveWanted) {
