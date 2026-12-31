@@ -6,7 +6,9 @@
  * language, that the page is built, names Cloudflare Web Analytics, says that
  * it sets no cookies, describes the cf_clearance cookie that Cloudflare's bot
  * detection sets, and links the Cloudflare documentation it relies on;
- * and that the footer of every page links the policy in that page's language.
+ * and that the footer of every page links the policy in that page's language;
+ * and that every page except Hugo's redirect stubs has that footer, with the
+ * link labelled in the page's language.
  *
  * Requires: hugo on PATH (see tests/support/site.mjs). Run: node --test tests/
  */
@@ -59,4 +61,20 @@ test("every page links the privacy policy of its language from the footer", () =
   });
   assert.ok(footers > 0, "no page has the theme's footer");
   assert.deepEqual(missing, []);
+});
+
+test("every page but a redirect stub has a footer whose policy link is labelled in its language", () => {
+  const LABELS = { "/privacy/": "プライバシーポリシー", "/en/privacy/": "Privacy Policy" };
+  const pages = readdirSync(buildDir, { recursive: true }).filter((f) => f.endsWith(".html")).map((f) => f.replaceAll("\\", "/"));
+  const problems = [];
+  for (const file of pages) {
+    const html = readFileSync(join(buildDir, file), "utf8");
+    if (/<meta[^>]+http-equiv=["']?refresh/i.test(html)) continue;
+    const footer = html.match(/<footer class="footer">[\s\S]*?<\/footer>/)?.[0];
+    if (!footer) { problems.push(`${file}: no footer`); continue; }
+    const href = file.startsWith("en/") ? "/en/privacy/" : "/privacy/";
+    const label = footer.match(new RegExp(`<a href="${href}">([^<]*)</a>`))?.[1].trim();
+    if (label !== LABELS[href]) problems.push(`${file}: policy link reads ${JSON.stringify(label)}`);
+  }
+  assert.deepEqual(problems, []);
 });
